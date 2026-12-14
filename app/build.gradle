@@ -1,0 +1,60 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Στοιχεία υπογραφής: από μεταβλητές περιβάλλοντος (GitHub Actions)
+// ή από αρχείο keystore.properties (Android Studio). Δεν μπαίνουν ποτέ στο git.
+def keystoreProps = new Properties()
+def keystorePropsFile = rootProject.file('keystore.properties')
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+def signVal = { String envName, String propName ->
+    System.getenv(envName) ?: keystoreProps.getProperty(propName)
+}
+def storePath = signVal('MPES_KEYSTORE_PATH', 'storeFile')
+def hasSigning = storePath != null && file(storePath).exists()
+
+android {
+    namespace 'com.mpesstonxoro.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.mpesstonxoro.app'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            if (hasSigning) {
+                storeFile file(storePath)
+                storePassword signVal('MPES_KEYSTORE_PASSWORD', 'storePassword')
+                keyAlias signVal('MPES_KEY_ALIAS', 'keyAlias')
+                keyPassword signVal('MPES_KEY_PASSWORD', 'keyPassword')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasSigning) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

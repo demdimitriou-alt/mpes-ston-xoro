@@ -1,0 +1,146 @@
+@font-face { font-family: "Commissioner"; font-weight: 400; src: url(fonts/commissioner-greek-400-normal.woff2) format("woff2"); unicode-range: U+0370-03FF; }
+@font-face { font-family: "Commissioner"; font-weight: 400; src: url(fonts/commissioner-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Commissioner"; font-weight: 600; src: url(fonts/commissioner-greek-600-normal.woff2) format("woff2"); unicode-range: U+0370-03FF; }
+@font-face { font-family: "Commissioner"; font-weight: 600; src: url(fonts/commissioner-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Commissioner"; font-weight: 700; src: url(fonts/commissioner-greek-700-normal.woff2) format("woff2"); unicode-range: U+0370-03FF; }
+@font-face { font-family: "Commissioner"; font-weight: 700; src: url(fonts/commissioner-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "Didot GFS"; font-weight: 400; src: url(fonts/gfs-didot-greek-400-normal.woff2) format("woff2"); unicode-range: U+0370-03FF; }
+@font-face { font-family: "Didot GFS"; font-weight: 400; src: url(fonts/gfs-didot-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+
+:root {
+  --indigo: #1F2A5A;
+  --indigo-2: #2E3B78;
+  --terra: #C8553D;
+  --terra-soft: #F3D9CF;
+  --ochre: #E0A43B;
+  --olive: #5F7135;
+  --cream: #F6EFE3;
+  --paper: #FFFBF4;
+  --ink: #1B1B22;
+  --muted: #6A6570;
+  --line: #E6DCCB;
+  --radius: 18px;
+  --safe-top: 0px;
+  --safe-bottom: 0px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink); }
+body {
+  font-family: "Commissioner", system-ui, sans-serif;
+  font-size: 16px; line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  user-select: none; -webkit-user-select: none;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+h1, h2, h3 { margin: 0; font-weight: 400; }
+.serif { font-family: "Didot GFS", Georgia, serif; }
+
+.screen { min-height: 100vh; padding-bottom: calc(28px + var(--safe-bottom)); animation: in .22s ease-out; }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Μαίανδρος */
+.meander { height: 14px; background-color: var(--terra);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 13H20V1H6V9H14V5H10' fill='none' stroke='%23FFFBF4' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 28px 14px; }
+
+/* Αρχική */
+.hero { background: var(--indigo); color: var(--paper); padding: calc(26px + var(--safe-top)) 22px 26px; position: relative; overflow: hidden; }
+.hero h1 { font-family: "Didot GFS", Georgia, serif; font-size: 40px; line-height: 1.02; letter-spacing: -.5px; }
+.hero p { margin: 10px 0 0; opacity: .82; font-size: 15px; max-width: 26ch; }
+.hero .gear { position: absolute; right: 14px; top: calc(16px + var(--safe-top)); width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); }
+.hero .circle-art { position: absolute; right: -34px; bottom: -40px; width: 170px; height: 170px; opacity: .9; }
+.progress { margin-top: 18px; display: flex; align-items: center; gap: 10px; font-size: 13px; opacity: .9; }
+.bar { flex: 0 0 120px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ochre); border-radius: 3px; transition: width .4s; }
+
+.section-title { margin: 24px 22px 10px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.list { padding: 0 16px; display: grid; gap: 12px; }
+.card { background: var(--paper); border-radius: var(--radius); padding: 16px 16px 16px 18px; display: flex; align-items: center; gap: 14px; text-align: left; width: 100%; border: 1px solid var(--line); box-shadow: 0 1px 0 rgba(31,42,90,.04); transition: transform .12s; }
+.card:active { transform: scale(.985); }
+.card .num { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 50%; display: grid; place-items: center; background: var(--terra-soft); color: var(--terra); font-family: "Didot GFS", Georgia, serif; font-size: 22px; }
+.card.done .num { background: var(--olive); color: var(--paper); font-family: "Commissioner"; font-size: 20px; }
+.card .body { flex: 1; min-width: 0; }
+.card h3 { font-size: 19px; font-weight: 600; }
+.card .tag { color: var(--muted); font-size: 14px; }
+.chips { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.chip { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--cream); color: var(--indigo); border: 1px solid var(--line); }
+.chip.lv1 { color: var(--olive); } .chip.lv2 { color: #9A6A12; } .chip.lv3 { color: var(--terra); }
+.chev { color: var(--muted); font-size: 22px; }
+
+.guide-card { margin: 18px 16px 0; background: var(--terra); color: var(--paper); border-radius: var(--radius); padding: 18px; display: flex; gap: 14px; align-items: center; text-align: left; width: calc(100% - 32px); }
+.guide-card h3 { font-family: "Didot GFS", Georgia, serif; font-size: 23px; }
+.guide-card p { margin: 2px 0 0; font-size: 14px; opacity: .9; }
+.guide-card .icon { font-size: 30px; }
+.done-banner { margin: 14px 16px 0; padding: 14px 16px; border-radius: var(--radius); background: var(--olive); color: var(--paper); font-weight: 600; text-align: center; }
+
+/* Επικεφαλίδα σελίδας */
+.top { position: sticky; top: 0; z-index: 5; background: var(--indigo); color: var(--paper); padding: calc(10px + var(--safe-top)) 8px 0; }
+.top-row { display: flex; align-items: center; gap: 6px; padding-bottom: 8px; }
+.back { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; font-size: 24px; }
+.top h2 { font-family: "Didot GFS", Georgia, serif; font-size: 28px; flex: 1; }
+.top .meterbadge { font-weight: 700; background: var(--ochre); color: var(--indigo); padding: 4px 10px; border-radius: 99px; font-size: 14px; margin-right: 8px; }
+.tabs { display: flex; padding: 0 8px; }
+.tab { flex: 1; padding: 12px 4px 13px; font-weight: 600; font-size: 15px; opacity: .65; border-bottom: 3px solid transparent; }
+.tab.on { opacity: 1; border-color: var(--ochre); }
+
+/* Σκηνή εξάσκησης */
+.stage-wrap { margin: 14px 14px 0; background: var(--paper); border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; }
+.stage { display: block; width: 100%; height: auto; touch-action: manipulation; }
+.now { padding: 12px 16px 14px; border-top: 1px solid var(--line); min-height: 78px; }
+.now .count { font-size: 13px; font-weight: 700; color: var(--terra); letter-spacing: .06em; text-transform: uppercase; }
+.now .txt { font-size: 19px; font-weight: 600; margin-top: 2px; }
+
+.rhythm { display: flex; gap: 4px; margin: 12px 14px 0; }
+.rhythm .g { flex: 1; height: 34px; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); display: flex; gap: 3px; padding: 4px; align-items: stretch; }
+.rhythm .t { flex: 1; border-radius: 6px; background: var(--cream); transition: background .06s; }
+.rhythm .t.first { background: #EADFCB; }
+.rhythm .t.hit { background: var(--terra); }
+.rhythm .t.first.hit { background: var(--indigo); }
+
+.controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 16px 14px 0; }
+.big { width: 76px; height: 76px; border-radius: 50%; background: var(--terra); color: var(--paper); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(200,85,61,.35); }
+.big svg { width: 30px; height: 30px; }
+.small { min-width: 74px; height: 46px; border-radius: 23px; background: var(--paper); border: 1px solid var(--line); font-weight: 600; font-size: 14px; padding: 0 12px; }
+.small:disabled { opacity: .35; }
+
+.opts { margin: 18px 14px 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.opt { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; gap: 10px; }
+.opt + .opt { border-top: 1px solid var(--line); }
+.opt label { font-weight: 600; font-size: 15px; }
+.seg { display: flex; background: var(--cream); border-radius: 12px; padding: 3px; }
+.seg button { padding: 7px 11px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.seg button.on { background: var(--indigo); color: var(--paper); }
+
+.learn-btn { display: block; margin: 18px 14px 0; width: calc(100% - 28px); padding: 16px; border-radius: var(--radius); background: var(--olive); color: var(--paper); font-weight: 700; font-size: 16px; }
+.learn-btn.undo { background: transparent; color: var(--muted); border: 1px dashed var(--line); font-weight: 600; }
+.reps { text-align: center; color: var(--muted); font-size: 13px; margin-top: 10px; }
+
+/* Λίστα βημάτων */
+.steps { padding: 14px 14px 0; display: grid; gap: 8px; }
+.steprow { display: flex; gap: 12px; align-items: center; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px; text-align: left; width: 100%; }
+.steprow .n { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--cream); }
+.steprow .foot { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 8px; display: grid; place-items: center; font-weight: 700; color: var(--paper); font-size: 13px; }
+.steprow .foot.L { background: var(--indigo); } .steprow .foot.R { background: var(--terra); }
+.steprow .d { flex: 1; font-size: 15px; }
+.steprow .dur { font-size: 12px; color: var(--muted); font-weight: 600; }
+.hint { color: var(--muted); font-size: 13px; text-align: center; margin: 12px 0 0; }
+
+/* Πληροφορίες */
+.info { padding: 16px 18px 0; }
+.info p { margin: 0 0 14px; font-size: 16px; }
+.facts { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 16px; }
+.fact { padding: 12px 14px; }
+.fact + .fact { border-top: 1px solid var(--line); }
+.fact b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 2px; }
+.info h4 { font-family: "Didot GFS", Georgia, serif; font-size: 22px; font-weight: 400; margin: 6px 0 8px; }
+.info ul { margin: 0; padding-left: 20px; }
+.info li { margin-bottom: 8px; }
+
+/* Οδηγός & ρυθμίσεις */
+.qa { padding: 14px 16px 0; display: grid; gap: 10px; }
+.qa .item { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.qa h4 { margin: 0 0 4px; font-size: 17px; font-weight: 700; color: var(--indigo); }
+.qa p { margin: 0; }
+.note { color: var(--muted); font-size: 14px; padding: 16px 18px; }
